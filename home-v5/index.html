@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="es-CL"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nana Flash"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="/lnf-home-v5/manifest.webmanifest"><link rel="apple-touch-icon" href="/lnf-home-v5/img/icon-192.png"><title>La Nana Flash · aseo por hora con precio claro</title><meta name="description" content="Calcula el precio de tu aseo en 1 minuto, con una nana verificada y el día que necesitas. Santiago, Viña del Mar, Villarrica y Pucón."><link rel="canonical" href="https://lananaflash.com/lnf-home-v5/home-v5/"><meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070a1e" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:locale" content="es_CL"><meta property="og:title" content="La Nana Flash · aseo por hora con precio claro"><meta property="og:description" content="Calcula el precio de tu aseo en 1 minuto, con una nana verificada y el día que necesitas. Santiago, Viña del Mar, Villarrica y Pucón."><meta property="og:url" content="https://lananaflash.com/lnf-home-v5/home-v5/"><link rel="icon" type="image/png" href="/lnf-home-v5/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><script>
+      // Tema por hora de Santiago: claro de 07:00 a 20:00, oscuro de noche.
+      // Si la persona ya eligió con el botón, esa elección manda.
+      (() => {
+        const guardado = (() => {
+          try { return localStorage.getItem('lnf-theme'); } catch { return null; }
+        })();
+
+        const hora = Number(
+          new Intl.DateTimeFormat('en-GB', {
+            hour: '2-digit',
+            hour12: false,
+            timeZone: 'America/Santiago',
+          }).format(new Date())
+        );
+
+        // Día hasta las 18:00; después, noche. Si el sistema está en oscuro,
+        // el sistema manda incluso de día. La elección manual gana sobre todo.
+        const sistemaOscuro = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ?? false;
+        const porHora = hora >= 7 && hora < 18 ? 'light' : 'dark';
+        const automatico = sistemaOscuro ? 'dark' : porHora;
+        const pedido = new URLSearchParams(location.search).get('tema');
+        const forzado = pedido === 'claro' ? 'light' : pedido === 'oscuro' ? 'dark' : null;
+
+        document.documentElement.dataset.theme = forzado || guardado || automatico;
+        document.documentElement.dataset.temaFuente = forzado
+          ? 'url'
+          : guardado
+            ? 'elegido'
+            : sistemaOscuro
+              ? 'sistema'
+              : 'hora';
+      })();
+    </script><link rel="stylesheet" href="/lnf-home-v5/_astro/home-v5.VUug-EZh.css">
+<link rel="stylesheet" href="/lnf-home-v5/_astro/home-v5.Cf-ErLjM.css"></head> <body> <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black">
+Saltar al contenido
+</a>  <style>
+    /* Hallmark · v2.0.0 · custom · LNF home-v5 · brief: recrear el reveal de Revolut con Natu · 2026-12-09 */
+    html, body { overflow-x: clip; }
+    .btn:active, button:active { transform: translateY(1px) scale(0.995); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style> 
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/lnf-home-v5/home-v5/" aria-label="La Nana Flash, inicio">
+        <img src="/lnf-home-v5/img/logo.png" alt="La Nana Flash">
+      </a>
+      <nav aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#cotizador" data-open-quote>Precios</a>
+      </nav>
+      <div class="bar-right">
+        <a class="link" href="https://wa.me/56988588770">WhatsApp</a>
+        <a class="btn btn-flash" href="#cotizador" data-open-quote>Cotizar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="track" id="cotizador" aria-label="Hero y cotizador">
+    <div class="stage" id="stage">
+      <div class="sky" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <h1>Aseo por hora, <span>al instante.</span></h1>
+        <p class="sub">Aseo por horas, una nana verificada y el precio antes de reservar.</p>
+        <p class="price-line"><strong>Desde $35.000</strong> <span>IVA incluido. Mínimo 2 h.</span></p>
+        <div class="actions">
+          <button class="btn btn-flash" type="button" data-open-quote>Calcula tu precio</button>
+          <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
+        </div>
+        <div class="trust" aria-label="Confianza">
+          <span><span class="stars">★★★★★</span> <b>4,9</b> en Google</span>
+          <span><b>Nanas verificadas</b><span class="trust-extra"> con antecedentes</span></span>
+          <span>Garantía de servicio</span>
+        </div>
+      </div>
+
+      <img class="scene-natu" src="/lnf-home-v5/img/natu-cut.webp" alt="Natu, la nana de La Nana Flash, con sus guantes amarillos" width="1143" height="1718" fetchpriority="high">
+
+      <p class="scroll-cue" aria-hidden="true">Desliza para cotizar</p>
+
+      <!-- La capa que crece: mismo cielo, misma Natu, recortados por una tarjeta -->
+      <div class="quote-layer" id="quoteLayer">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="wash" aria-hidden="true"></div>
+        <img class="scene-natu" src="/lnf-home-v5/img/natu-cut.webp" alt="" width="1143" height="1718" aria-hidden="true">
+        <div class="card-veil" id="veil" aria-hidden="true"></div>
+
+        <div class="quote-ui" id="quoteUi" inert>
+          <div class="quote-head">
+            <span class="num">Cotizador</span>
+            <h2>Tu precio, en 1 minuto.</h2>
+            <p>Elige ciudad, casa y horas. La Nana Flash te recomienda el tiempo justo y te muestra el precio antes de reservar.</p>
+            <div class="quote-steps" aria-hidden="true">
+              <span><b>01</b>Ciudad</span>
+              <span><b>02</b>Casa</span>
+              <span><b>03</b>Horas</span>
+            </div>
+          </div>
+
+          <div class="panel" role="group" aria-label="Cotizador de La Nana Flash">
+            <div class="cot-top">
+              <button class="cot-back" type="button" id="back" aria-label="Paso anterior" disabled>←</button>
+              <div class="cot-progress" aria-hidden="true">
+                <span data-seg="1" data-on></span>
+                <span data-seg="2"></span>
+                <span data-seg="3"></span>
+              </div>
+              <p class="cot-step" id="stepLabel">Paso 1 de 3</p>
+            </div>
+
+            <div class="natu-row">
+              <img class="natu-face" src="/lnf-home-v5/img/natu-avatar.webp" alt="Natu" width="42" height="42">
+              <p class="natu-bubble" id="bubble"><b>Hola, soy Natu.</b> Te ayudo a calcular en un minuto.</p>
+            </div>
+
+            <div class="cot-body">
+              <!-- paso 1 -->
+              <section data-paso="1">
+                <h3>¿Dónde está tu casa?</h3>
+                <p class="lead">Confirmamos cobertura antes de seguir.</p>
+                <div class="grid2" data-group="city">
+                  <button class="opt" type="button" data-city="Santiago" aria-label="Santiago" aria-pressed="true">
+                    <span class="opt__title">Santiago</span><span class="opt__sub" aria-hidden="true">cobertura confirmada</span>
+                  </button>
+                  <button class="opt" type="button" data-city="Viña del Mar" aria-label="Viña del Mar" aria-pressed="false">
+                    <span class="opt__title">Viña del Mar</span><span class="opt__sub" aria-hidden="true">cobertura confirmada</span>
+                  </button>
+                  <button class="opt" type="button" data-city="Villarrica" aria-label="Villarrica" aria-pressed="false">
+                    <span class="opt__title">Villarrica</span><span class="opt__sub" aria-hidden="true">cobertura confirmada</span>
+                  </button>
+                  <button class="opt" type="button" data-city="Pucón" aria-label="Pucón" aria-pressed="false">
+                    <span class="opt__title">Pucón</span><span class="opt__sub" aria-hidden="true">cobertura confirmada</span>
+                  </button>
+                </div>
+                <p class="price-block">
+                  <span><span class="n" id="price">$45.000</span><small>IVA incluido. Traslado aparte.</small></span>
+                  <span class="tag">desde 2 h</span>
+                </p>
+                <button class="btn btn-flash" type="button" data-next>Continuar</button>
+                <p class="fine">Sin pago ahora. Coordinamos por WhatsApp.</p>
+              </section>
+
+              <!-- paso 2 -->
+              <section data-paso="2" hidden>
+                <h3>¿Qué tamaño tiene tu casa?</h3>
+                <p class="lead">Elige la más parecida. No necesitas medir exacto.</p>
+                <div class="grid4" data-group="size">
+                  <button class="opt opt--size" type="button" data-size="S" aria-pressed="false"><span class="opt__title">S</span><span class="opt__sub">hasta 60 m²</span></button>
+                  <button class="opt opt--size" type="button" data-size="M" aria-pressed="true"><span class="opt__title">M</span><span class="opt__sub">61 a 100 m²</span></button>
+                  <button class="opt opt--size" type="button" data-size="L" aria-pressed="false"><span class="opt__title">L</span><span class="opt__sub">101 a 160 m²</span></button>
+                  <button class="opt opt--size" type="button" data-size="XL" aria-pressed="false"><span class="opt__title">XL</span><span class="opt__sub">161 a 230 m²</span></button>
+                </div>
+                <p class="price-block">
+                  <span><span class="n" id="price2">$45.000</span><small>IVA incluido. Traslado aparte.</small></span>
+                  <span class="tag" id="reco">Natu recomienda 3 h</span>
+                </p>
+                <button class="btn btn-flash" type="button" data-next>Continuar</button>
+                <p class="fine">Más de 230 m²: lo vemos con una persona.</p>
+              </section>
+
+              <!-- paso 3 -->
+              <section data-paso="3" hidden>
+                <h3>Elige tus horas</h3>
+                <p class="lead">La Natu recomienda el tiempo justo para tu casa.</p>
+                <div class="grid5" data-group="hours">
+                  <button class="opt opt--hour" type="button" data-hours="2" aria-pressed="false"><span class="opt__title">2 h</span></button>
+                  <button class="opt opt--hour" type="button" data-hours="3" aria-pressed="true"><span class="opt__title">3 h</span></button>
+                  <button class="opt opt--hour" type="button" data-hours="4" aria-pressed="false"><span class="opt__title">4 h</span></button>
+                  <button class="opt opt--hour" type="button" data-hours="5" aria-pressed="false"><span class="opt__title">5 h</span></button>
+                  <button class="opt opt--hour" type="button" data-hours="6" aria-pressed="false"><span class="opt__title">6 h</span></button>
+                </div>
+                <p class="price-block">
+                  <span><span class="n" id="price3">$45.000</span><small>IVA incluido. Traslado aparte.</small></span>
+                  <span class="tag" id="tag3">3 h, una nana</span>
+                </p>
+                <button class="btn btn-flash" type="button" data-next>Ver resumen</button>
+                <p class="fine">Puedes ajustar las horas hasta el día antes.</p>
+              </section>
+
+              <!-- paso 4 -->
+              <section data-paso="4" hidden>
+                <h3>Revisa y reserva</h3>
+                <p class="lead">Este es el precio final del servicio.</p>
+                <div class="receipt">
+                  <dl>
+                    <dt>Ciudad</dt><dd id="r-city">Santiago</dd>
+                    <dt>Casa</dt><dd id="r-size">M, 61 a 100 m²</dd>
+                    <dt>Horas</dt><dd id="r-hours">3 h</dd>
+                    <dt>Día</dt><dd>Mañana, 09:00</dd>
+                  </dl>
+                  <div class="grand"><span>Total con traslado</span><strong id="r-total">$48.000</strong></div>
+                </div>
+                <a class="btn btn-flash" id="wa" href="https://wa.me/56988588770" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+                <p class="fine">Sin pago ahora. Te responde una persona.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teaser" id="teaser" aria-hidden="true">
+        <div class="teaser-top"><span>Cotizador</span><span>Paso 1 de 3</span></div>
+        <h2>Aseo en Ñuñoa</h2>
+        <p class="teaser-sub">Ciudad, casa y horas. Natu te recomienda el tiempo justo.</p>
+        <div class="teaser-row"><span>3 h, una nana</span><b>$45.000</b></div>
+        <div class="teaser-cta">Continuar</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <span>Servicios</span>
+        <h2>Hay un Flash para ti.</h2>
+        <p>Tres formas de contratar, la misma promesa: una nana verificada, a la hora que acordamos.</p>
+      </div>
+      <div class="cards">
+        <article><h3>Servicio único</h3><p>Las horas que necesitas para resolver lo pendiente de tu casa, oficina o alojamiento. Desde $35.000, IVA incluido.</p></article>
+        <article><h3>Planes recurrentes</h3><p>Semanal, quincenal o mensual. La misma nana, el mismo día, sin volver a coordinar.</p></article>
+        <article><h3>Bolsa de horas</h3><p>Compra horas cuando las necesites y úsalas según tu calendario. Ideal para alojamientos y empresas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="after after--tight" id="como">
+    <div class="wrap">
+      <div class="head">
+        <span>Cómo funciona</span>
+        <h2>Tres pasos, una nana.</h2>
+        <p>Sin llamadas ni presupuestos por WhatsApp: el precio aparece antes de reservar y el día lo eliges tú.</p>
+      </div>
+      <div class="steps3">
+        <article class="step3"><b>01</b><h3>Cuéntanos tu casa</h3><p>Ciudad, tamaño y el último aseo. Con eso calculamos las horas que necesitas.</p></article>
+        <article class="step3"><b>02</b><h3>Mira el precio</h3><p>El valor aparece al instante, con IVA incluido y el traslado aparte. Sin sorpresas.</p></article>
+        <article class="step3"><b>03</b><h3>Elige el día</h3><p>Coordinamos por WhatsApp. Una nana verificada llega a la hora acordada.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2027 La Nana Flash. Santiago, Viña del Mar, Villarrica y Pucón.</p>
+    <nav aria-label="Legal y enlaces">
+      <a href="/lnf-home-v5/terminos/">Términos</a>
+      <a href="/lnf-home-v5/nanas/">Trabaja con nosotras</a>
+      <a href="https://wa.me/56988588770">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+
+ <script>
+(() => {
+  const track = document.getElementById('cotizador');
+  const topbar = document.querySelector('.top');
+  const stage = document.getElementById('stage');
+  const layer = document.getElementById('quoteLayer');
+  const ui = document.getElementById('quoteUi');
+  const panel = document.querySelector('.panel');
+  const teaser = document.getElementById('teaser');
+  const back = document.getElementById('back');
+  const stepLabel = document.getElementById('stepLabel');
+  const bubble = document.getElementById('bubble');
+  const priceEls = [document.getElementById('price'), document.getElementById('price2'), document.getElementById('price3')];
+  const price3 = document.getElementById('price3');
+  const tag3 = document.getElementById('tag3');
+  const reco = document.getElementById('reco');
+  const rCity = document.getElementById('r-city');
+  const rSize = document.getElementById('r-size');
+  const rHours = document.getElementById('r-hours');
+  const rTotal = document.getElementById('r-total');
+  const wa = document.getElementById('wa');
+
+  const PRICE = {2:35000, 3:45000, 4:60000, 5:75000, 6:90000};
+  const SIZE_LABEL = {S:'S, hasta 60 m²', M:'M, 61 a 100 m²', L:'L, 101 a 160 m²', XL:'XL, 161 a 230 m²'};
+  const RECO = {S:2, M:3, L:4, XL:5};
+  const state = {city:'Santiago', size:'M', hours:3, step:1};
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clp = n => '$' + n.toLocaleString('es-CL');
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+  const smooth = t => { t = clamp(t); return t*t*(3-2*t); };
+
+  /* geometría de la tarjeta, en proporción al viewport (no en px fijos) */
+  function cardRect(){
+    const w = innerWidth, h = innerHeight;
+    if (w <= 640) return {t:h*.58, r:w*.05, b:h*.06, l:w*.05, rad:24};
+    if (w <= 1080) return {t:h*.18, r:w*.04, b:h*.07, l:w*.52, rad:30};
+    return {t:h*.12, r:w*.055, b:h*.07, l:w*.60, rad:32};
+  }
+
+  let rect = cardRect();
+  let panelBox = {x:0,y:0,w:1,h:1};
+  function measurePanel(){
+    panelBox = {x:panel.offsetLeft, y:panel.offsetTop, w:panel.offsetWidth, h:panel.offsetHeight};
+  }
+  function paintGeometry(){
+    rect = cardRect();
+    stage.style.setProperty('--ct', rect.t + 'px');
+    stage.style.setProperty('--cr', rect.r + 'px');
+    stage.style.setProperty('--cb', rect.b + 'px');
+    stage.style.setProperty('--cl', rect.l + 'px');
+    stage.style.setProperty('--crad', rect.rad + 'px');
+  }
+
+  function render(){
+    if (reduced) {
+      layer.style.clipPath = 'inset(0px round 0px)';
+      panel.style.transform = 'none';
+      panel.style.opacity = '1';
+      stage.style.setProperty('--ui', '1');
+      stage.style.setProperty('--wash', '.96');
+      stage.style.setProperty('--hero-out', '1');
+      stage.style.setProperty('--veil', '0');
+      stage.style.setProperty('--cue', '0');
+      stage.style.setProperty('--teaser', '0');
+      stage.style.setProperty('--panel-a', '.96');
+      stage.style.setProperty('--natu-s', '1');
+      stage.style.setProperty('--natu-x', '0px');
+      ui.removeAttribute('inert');
+      ui.style.pointerEvents = 'auto';
+      return;
+    }
+    const total = Math.max(1, track.offsetHeight - innerHeight);
+    const top = track.getBoundingClientRect().top;
+    const p = clamp(-top / total);
+
+    const grow = smooth(clamp(p / .62));
+    const uiIn = smooth(clamp((p - .34) / .24));
+    const wash = smooth(clamp((p - .12) / .50));
+    const heroOut = smooth(clamp((p - .04) / .30));
+    const veil = 1 - smooth(clamp((p - .08) / .16));
+
+    const t = rect.t * (1 - grow);
+    const r = rect.r * (1 - grow);
+    const b = rect.b * (1 - grow);
+    const l = rect.l * (1 - grow);
+    const rad = rect.rad * (1 - grow);
+
+    layer.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
+
+    stage.style.setProperty('--ui', uiIn.toFixed(4));
+    stage.style.setProperty('--wash', (wash * .96).toFixed(4));
+    stage.style.setProperty('--hero-out', heroOut.toFixed(4));
+    stage.style.setProperty('--veil', veil.toFixed(4));
+    stage.style.setProperty('--cue', (1 - smooth(clamp(p / .08))).toFixed(4));
+    stage.style.setProperty('--natu-s', (1.04 - .08 * grow).toFixed(4));
+    stage.style.setProperty('--natu-x', (grow * 10.5).toFixed(2) + 'vw');
+    stage.style.setProperty('--panel-a', (.72 + .24 * uiIn).toFixed(4));
+    stage.style.setProperty('--teaser', (1 - smooth(clamp((p - .08) / .10))).toFixed(4));
+
+    /* la tarjeta del hero ES el cotizador: al abrirse se corre a su sitio final */
+    const morph = 1 - smooth(clamp(p / .58));
+    const cardW = innerWidth - rect.l - rect.r;
+    const cardH = innerHeight - rect.t - rect.b;
+    const pad = 18;
+    const fit = Math.min(1, (cardW - pad * 2) / panelBox.w, (cardH * .64) / panelBox.h);
+    const cx = rect.l + cardW / 2;
+    const cy = rect.t + cardH - 22 - (panelBox.h * fit) / 2;
+    const px = panelBox.x + panelBox.w / 2;
+    const py = panelBox.y + panelBox.h / 2;
+    const s = 1 + (fit - 1) * morph;
+    panel.style.transform = `translate(${((cx - px) * morph).toFixed(2)}px, ${((cy - py) * morph).toFixed(2)}px) scale(${s.toFixed(4)})`;
+
+    if (innerWidth <= 1080) {
+      panel.style.opacity = smooth(clamp((p - .16) / .12)).toFixed(3);
+    } else {
+      panel.style.opacity = '1';
+    }
+
+    const live = p > .90;
+    if (live !== !ui.hasAttribute('inert')) {
+      if (live) ui.removeAttribute('inert');
+      else ui.setAttribute('inert', '');
+    }
+    ui.style.pointerEvents = live ? 'auto' : 'none';
+  }
+
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; render(); });
+  }
+  function headerState(){
+    const end = track.offsetTop + track.offsetHeight - innerHeight;
+    topbar.classList.toggle('is-solid', scrollY > end + 8);
+  }
+  addEventListener('scroll', headerState, {passive:true});
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', () => { paintGeometry(); measurePanel(); headerState(); render(); }, {passive:true});
+
+  /* abrir desde el hero o desde la tarjeta */
+  document.querySelectorAll('[data-open-quote]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const total = Math.max(1, track.offsetHeight - innerHeight);
+      const y = track.offsetTop + total;
+      scrollTo({top:y, behavior:'smooth'});
+    });
+  });
+
+  /* ───── cotizador ───── */
+  function money(){ return clp(PRICE[state.hours] + 3000); }
+  function update(){
+    document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.city === state.city)));
+    document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === state.size)));
+    document.querySelectorAll('[data-hours]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.hours) === state.hours)));
+
+    priceEls.forEach(el => { if (el) el.textContent = clp(PRICE[state.hours]); });
+    tag3.textContent = state.hours + ' h, una nana';
+    reco.textContent = 'Natu recomienda ' + RECO[state.size] + ' h';
+
+    const name = {S:'una casa S', M:'una casa M', L:'una casa L', XL:'una casa XL'}[state.size];
+    if (state.step === 2) bubble.innerHTML = '<b>Para ' + name + '</b> te recomiendo ' + RECO[state.size] + ' horas.';
+    else if (state.step === 3) bubble.innerHTML = '<b>' + state.hours + ' horas</b> es lo justo para ' + name + ' en ' + state.city + '.';
+    else bubble.innerHTML = '<b>Hola, soy Natu.</b> Te ayudo a calcular en un minuto.';
+
+    document.querySelectorAll('[data-paso]').forEach(sec => { sec.hidden = Number(sec.dataset.paso) !== state.step; });
+    stepLabel.textContent = state.step === 4 ? 'Resumen' : 'Paso ' + state.step + ' de 3';
+    document.querySelectorAll('[data-seg]').forEach(s => {
+      const on = Number(s.dataset.seg) <= Math.min(state.step, 3);
+      if (on) s.setAttribute('data-on',''); else s.removeAttribute('data-on');
+    });
+    back.disabled = state.step === 1;
+
+    rCity.textContent = state.city;
+    rSize.textContent = SIZE_LABEL[state.size];
+    rHours.textContent = state.hours + ' h';
+    rTotal.textContent = money();
+    const text = encodeURIComponent('Hola, quiero reservar ' + state.hours + ' h en ' + state.city + ' (' + state.size + '). Precio: ' + money());
+    wa.href = 'https://wa.me/56988588770?text=' + text;
+    requestAnimationFrame(() => { measurePanel(); render(); });
+  }
+
+  document.querySelectorAll('[data-city]').forEach(b => b.addEventListener('click', () => { state.city = b.dataset.city; update(); }));
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => { state.size = b.dataset.size; update(); }));
+  document.querySelectorAll('[data-hours]').forEach(b => b.addEventListener('click', () => { state.hours = Number(b.dataset.hours); update(); }));
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+    state.step = Math.min(4, state.step + 1);
+    update();
+  }));
+  back.addEventListener('click', () => { state.step = Math.max(1, state.step - 1); update(); });
+
+  paintGeometry();
+  measurePanel();
+  headerState();
+  update();
+  render();
+})();
+</script>   <div class="grain" aria-hidden="true"></div> </body></html>
