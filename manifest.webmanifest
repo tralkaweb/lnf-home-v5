@@ -1,0 +1,16 @@
+{
+  "name": "La Nana Flash",
+  "short_name": "Nana Flash",
+  "description": "Limpieza por horas con precio claro. Cotiza, elige el día y reserva.",
+  "start_url": "./movil/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fcfbf9",
+  "theme_color": "#0b1035",
+  "lang": "es-CL",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
