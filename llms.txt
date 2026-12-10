@@ -1,0 +1,15 @@
+# La Nana Flash
+> Limpieza por horas con precio claro en Santiago, Viña del Mar, Villarrica y Pucón.
+
+La Nana Flash es un servicio de aseo por horas con nanas verificadas. Precio por servicio: 2 h $35.000, 3 h $45.000, 4 h $60.000, 5 h $75.000, 6 h $90.000, IVA incluido. Locomoción desde $3.000. Cotiza en https://lananaflash.com/ o en la app https://lananaflash.com/movil/.
+
+## Páginas
+- [Inicio](https://lananaflash.com/): cotizador, precios, cobertura, FAQ.
+- [App](https://lananaflash.com/movil/): cotiza y reserva desde el teléfono.
+- [Trabaja con nosotras](https://lananaflash.com/nanas/): postulación de nanas en 2 minutos.
+- [Términos](https://lananaflash.com/terminos/): condiciones del servicio.
+
+## Contacto
+- WhatsApp: +56 9 8858 8770
+- Correo: info@lananaflash.com
+- Cobertura: Santiago, Viña del Mar, Villarrica, Pucón
